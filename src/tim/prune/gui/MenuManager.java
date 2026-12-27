@@ -822,7 +822,7 @@ public class MenuManager implements DataSubscriber
 		_chartItem.setEnabled(hasData);
 		_browserMapMenu.setEnabled(hasData);
 		_distanceItem.setEnabled(hasData);
-		_autoplayTrack.setEnabled(hasData && _track.getNumPoints() > 3);
+		_autoplayTrack.setEnabled(hasMultiplePoints);
 		_lookupSrtmItem.setEnabled(hasData);
 		_nearbyWikipediaItem.setEnabled(hasData);
 		_nearbyOsmPoiItem.setEnabled(hasData);
