@@ -44,12 +44,16 @@ public class PointList
 	 */
 	public void set(long inMillis)
 	{
+		if (_maxItem < 0)
+		{
+			return;
+		}
 		if (isFinished() || inMillis < _millis[_currentItem])
 		{
 			// must be reset
 			_currentItem = 0;
 		}
-		while (_currentItem < _maxItem && _millis[_currentItem + 1] < inMillis)
+		while (_currentItem < _maxItem && _millis[_currentItem + 1] <= inMillis)
 		{
 			_currentItem++;
 		}
@@ -59,7 +63,7 @@ public class PointList
 	 * Normalize the list to cover the requested number of seconds duration
 	 * @param inSeconds length of autoplay sequence in seconds
 	 */
-	public void normalize(int inSeconds)
+	public void normalize(double inSeconds)
 	{
 		if (_maxItem <= 0)
 		{
@@ -71,7 +75,7 @@ public class PointList
 			double multFactor = inSeconds * 1000.0 / currentDuration;
 			for (int i=0; i<=_maxItem; i++)
 			{
-				_millis[i] = (long) (_millis[i] * multFactor);
+				_millis[i] = Math.round(_millis[i] * multFactor);
 			}
 		}
 	}
@@ -79,15 +83,23 @@ public class PointList
 	/** @return the milliseconds of the current point */
 	public long getCurrentMilliseconds()
 	{
-		if (isAtStart() || isFinished()) {
+		if (_maxItem < 0 || isAtStart() || isFinished()) {
 			return 0L;
 		}
 		return _millis[_currentItem];
 	}
 
+	/** @return true if the list contains no points */
+	public boolean isEmpty() {
+		return _maxItem < 0;
+	}
+
 	/** @return the index of the current point */
 	public int getCurrentPointIndex()
 	{
+		if (_maxItem < 0 || _currentItem < 0 || _currentItem > _maxItem) {
+			return -1;
+		}
 		return _indexes[_currentItem];
 	}
 
